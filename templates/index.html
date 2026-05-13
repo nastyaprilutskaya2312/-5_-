@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roboflow + Replit Example</title>
+
+  <!-- ================================================================
+       БЛОК 1: ПОДКЛЮЧЕНИЕ ВНЕШНИХ БИБЛИОТЕК И РЕСУРСОВ
+       Назначение: загрузка необходимых JS-библиотек и CSS-стилей
+       ================================================================ -->
+
+  <!-- Загрузка InferenceJS - библиотеки для запуска моделей компьютерного зрения в браузере -->
+  <script src="https://cdn.jsdelivr.net/npm/inferencejs"></script>
+
+  <!-- Подключение пользовательских стилей из папки static -->
+  <link rel="stylesheet" href="/static/styles.css" />
+
+  <!-- ================================================================
+       БЛОК 2: КОНФИГУРАЦИЯ МОДЕЛИ ROBOFLOW
+       Назначение: задание параметров подключения к API Roboflow
+       ================================================================ -->
+  <script>
+    // КЛЮЧЕВАЯ ФУНКЦИЯ: publishable_key - публичный ключ API Roboflow
+    // (обеспечивает аутентификацию при запросах к модели)
+    var publishable_key = "rf_l8GLzZgLQL6gZLAin1iU";
+
+    // CONFIDENCE_THRESHOLD - минимальный порог достоверности (0.1 = 10%)
+    // КЛЮЧЕВАЯ ФУНКЦИЯ: ниже этого значения предсказания отбрасываются
+    const CONFIDENCE_THRESHOLD = 0.1;
+
+    // Название модели из Roboflow Universe (Microsoft COCO - 80 классов объектов)
+    const MODEL_NAME = "microsoft-coco";
+
+    // Версия обученной модели
+    const MODEL_VERSION = 9;
+  </script>
+</head>
+
+<body>
+  <main>
+    <!-- ================================================================
+         БЛОК 3: ЗАГОЛОВОК И ИНФОРМАЦИОННЫЙ ТЕКСТ
+         Назначение: описание функционала приложения для пользователя
+         ================================================================ -->
+    <h1>Roboflow + Replit Web Example 🚀</h1>
+    <p>Roboflow enables you to build and run custom computer vision models in your browser, on your device (i.e. NVIDIA Jetson, Luxonis OAK, via Docker), and via API.</p>
+    <p>The below example runs <a href="https://universe.roboflow.com/jacob-solawetz/microsoft-coco">Microsoft's COCO</a> model to identify common objects, which is one of 50,000 open source models ready to use on <a href="https://universe.roboflow.com">Roboflow Universe</a>.</p>
+    <p>Using the demo below, you can identify <a href="https://universe.roboflow.com/jacob-solawetz/microsoft-coco">80 different objects</a> using your webcam, from people to chairs to cups.</p>
+
+    <!-- Индикатор загрузки модели (будет заменён после инициализации) -->
+    <p id="loading">Loading...</p>
+
+    <!-- ================================================================
+         БЛОК 4: КОНТЕЙНЕР ДЛЯ ВИЗУАЛИЗАЦИИ РАСПОЗНАВАНИЯ
+         Назначение: canvas-элемент, на котором отображается видео/фото
+                     и рисуются bounding boxes с результатами модели
+         ================================================================ -->
+    <!-- КЛЮЧЕВОЙ ЭЛЕМЕНТ: canvas для вывода видеопотока и отрисовки предсказаний -->
+    <section class="infer-widget">
+      <canvas width="640" height="480" id="video_canvas"></canvas>
+    </section>
+
+    <!-- ================================================================
+         БЛОК 5: ЭЛЕМЕНТЫ УПРАВЛЕНИЯ (ПОРОГ ДОСТОВЕРНОСТИ)
+         Назначение: ползунок для динамического изменения Prediction Confidence
+                     Это ключевой параметр для экспериментов по заданию
+         ================================================================ -->
+    <section id="settings">
+      <label for="confidence">Prediction Confidence %</label><br>
+      <!-- КЛЮЧЕВАЯ ФУНКЦИЯ: ползунок confidence от 1% до 100%, значение по умолчанию 60% -->
+      <input type="range" min="1" max="100" value="60" class="slider" id="confidence">
+    </section>
+
+    <!-- ================================================================
+         БЛОК 6: ССЫЛКИ НА ДОПОЛНИТЕЛЬНЫЕ РЕСУРСЫ
+         Назначение: кнопки перехода на документацию Roboflow и Universe
+         ================================================================ -->
+    <section class="links">
+      <a href="https://blog.roboflow.com/getting-started-with-roboflow/" class="styled-button">Build a Custom Model</a>
+      <a href="https://universe.roboflow.com" class="styled-button styled-button-turqouise">Explore 50k+ Models and Datasets</a>
+    </section>
+
+    <!-- ================================================================
+         БЛОК 7: ПОДКЛЮЧЕНИЕ КЛИЕНТСКОЙ ЛОГИКИ
+         Назначение: загрузка script.js, который содержит основную логику
+                     захвата видео, отправки кадров и отрисовки результатов
+         ================================================================ -->
+    <script src="/static/script.js"></script>
+  </main>
+</body>
+
+</html>
